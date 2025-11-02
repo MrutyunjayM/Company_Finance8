@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🧵 Big Bird Outfits – Jeans Factory Dashboard</title>
+
+<!-- Animated icons -->
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    background: linear-gradient(180deg, #e0e6ec 0%, #b8c8d6 100%);
+    background-image: url("https://www.transparenttextures.com/patterns/denim.png");
+    background-repeat: repeat;
+    color: #222;
+  }
+
+  h1 {
+    text-align: center;
+    color: #0d3b66;
+    padding: 20px;
+    animation: fadeIn 1s ease;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0d3b66;
+  }
+
+  section {
+    background: #ffffffcc;
+    border: 2px dashed #274c77;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 900px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    animation: slideUp 0.8s ease;
+  }
+
+  input, select {
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #b0c4de;
+    border-radius: 6px;
+    outline: none;
+  }
+
+  button {
+    padding: 10px 18px;
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+  }
+
+  button:hover {
+    background-color: #084298;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  th, td {
+    border: 1px solid #a0b4c8;
+    padding: 8px;
+    text-align: center;
+  }
+
+  th {
+    background-color: #0d6efd;
+    color: white;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes slideUp {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+
+<body>
+  <h1>
+    <lord-icon src="https://cdn.lordicon.com/dxjqoygy.json"
+      trigger="hover"
+      colors="primary:#0d6efd,secondary:#ffd43b"
+      style="width:60px;height:60px">
+    </lord-icon>
+    Big Bird Outfits – Jeans Factory Dashboard
+  </h1>
+
+  <!-- Employee Registration -->
+  <section>
+    <h2>
+      <lord-icon src="https://cdn.lordicon.com/oezixobx.json"
+        trigger="hover"
+        colors="primary:#0d6efd,secondary:#ffd43b"
+        style="width:40px;height:40px">
+      </lord-icon>
+      Employee Registration
+    </h2>
+    <input type="text" id="empName" placeholder="Employee Name">
+    <input type="text" id="empDept" placeholder="Department">
+    <input type="number" id="empSalary" placeholder="Salary (₹)">
+    <button onclick="addEmployee()">Add Employee</button>
+
+    <table id="employeeTable">
+      <thead>
+        <tr><th>Name</th><th>Department</th><th>Salary (₹)</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Attendance -->
+  <section>
+    <h2>
+      <lord-icon src="https://cdn.lordicon.com/lupuorrc.json"
+        trigger="hover"
+        colors="primary:#0d6efd,secondary:#ffd43b"
+        style="width:40px;height:40px">
+      </lord-icon>
+      Attendance
+    </h2>
+    <input type="month" id="attMonth">
+    <input type="date" id="attDate">
+    <select id="attStatus">
+      <option value="">Select Status</option>
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+    </select>
+    <button onclick="markAttendance()">Mark Attendance</button>
+
+    <table id="attendanceTable">
+      <thead>
+        <tr><th>Date</th><th>Name</th><th>Status</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Finance -->
+  <section>
+    <h2>
+      <lord-icon src="https://cdn.lordicon.com/qhgmphtg.json"
+        trigger="hover"
+        colors="primary:#0d6efd,secondary:#ffd43b"
+        style="width:40px;height:40px">
+      </lord-icon>
+      Finance Summary
+    </h2>
+    <input type="number" id="income" placeholder="Monthly Income ₹">
+    <input type="number" id="expenses" placeholder="Other Expenses ₹">
+    <button onclick="calculateProfit()">Calculate Profit</button>
+
+    <p><strong>Total Employees:</strong> <span id="totalEmp">0</span></p>
+    <p><strong>Total Salary:</strong> ₹<span id="totalSalary">0</span></p>
+    <p><strong>Total Expenses:</strong> ₹<span id="totalExpenses">0</span></p>
+    <p><strong>Net Profit:</strong> ₹<span id="netProfit">0</span></p>
+  </section>
+
+<script>
+let employees = [];
+let totalSalary = 0;
+let attendance = [];
+
+function addEmployee() {
+  const name = document.getElementById("empName").value.trim();
+  const dept = document.getElementById("empDept").value.trim();
+  const salary = Number(document.getElementById("empSalary").value);
+  if (!name || !dept || !salary) {
+    alert("Please fill all employee fields!");
+    return;
+  }
+
+  employees.push({ name, dept, salary });
+  totalSalary += salary;
+  updateEmployeeTable();
+
+  document.getElementById("empName").value = "";
+  document.getElementById("empDept").value = "";
+  document.getElementById("empSalary").value = "";
+}
+
+function updateEmployeeTable() {
+  const tbody = document.querySelector("#employeeTable tbody");
+  tbody.innerHTML = "";
+  employees.forEach(emp => {
+    tbody.innerHTML += `<tr><td>${emp.name}</td><td>${emp.dept}</td><td>${emp.salary}</td></tr>`;
+  });
+  document.getElementById("totalEmp").innerText = employees.length;
+  document.getElementById("totalSalary").innerText = totalSalary;
+}
+
+function markAttendance() {
+  const month = document.getElementById("attMonth").value;
+  const date = document.getElementById("attDate").value;
+  const status = document.getElementById("attStatus").value;
+  if (!month || !date || !status) {
+    alert("Please select month, date and status!");
+    return;
+  }
+
+  employees.forEach(emp => {
+    attendance.push({ date, name: emp.name, status });
+  });
+
+  updateAttendanceTable();
+}
+
+function updateAttendanceTable() {
+  const tbody = document.querySelector("#attendanceTable tbody");
+  tbody.innerHTML = "";
+  attendance.forEach(a => {
+    tbody.innerHTML += `<tr><td>${a.date}</td><td>${a.name}</td><td>${a.status}</td></tr>`;
+  });
+}
+
+function calculateProfit() {
+  const income = Number(document.getElementById("income").value);
+  const expenses = Number(document.getElementById("expenses").value);
+  const totalExpenses = totalSalary + expenses;
+  const profit = income - totalExpenses;
+  document.getElementById("totalExpenses").innerText = totalExpenses;
+  document.getElementById("netProfit").innerText = profit;
+  alert(profit >= 0
+    ? `✅ Profit for this month: ₹${profit}`
+    : `⚠️ Loss this month: ₹${Math.abs(profit)}`);
+}
+</script>
+</body>
+</html>
